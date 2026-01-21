@@ -1,0 +1,629 @@
+{
+  "project": "TaskFlow",
+  "branchName": "ralph/taskflow-mvp",
+  "description": "TaskFlow - AI-Powered Todo & Daily Reminder PWA with Habit Tracking and Gamification",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Initialize Next.js project with TypeScript and PWA configuration",
+      "description": "As a developer, I need to set up the project foundation with Next.js 15, TypeScript strict mode, and PWA support.",
+      "acceptanceCriteria": [
+        "Next.js 15 project created with App Router",
+        "TypeScript 5.8+ with strict mode enabled",
+        "Tailwind CSS configured with dark mode support",
+        "PWA manifest.json created with name, icons, theme colors",
+        "Service worker registered with next-pwa",
+        "Project builds without errors",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Define core TypeScript types and branded ID types",
+      "description": "As a developer, I need type-safe definitions for all domain entities with branded ID types.",
+      "acceptanceCriteria": [
+        "Create types/ directory with core entities: Task, Habit, Project, Tag, UserProfile",
+        "Create branded ID types: TaskId, HabitId, ProjectId, TagId, UserId",
+        "Define enums: TaskStatus, Priority, HabitFrequency, Mood",
+        "Define interfaces: RecurrenceRule, ReminderSettings, SubTask, HabitEntry",
+        "All types export from types/index.ts",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Set up IndexedDB with Dexie.js for local storage",
+      "description": "As a developer, I need to configure IndexedDB with Dexie wrapper for offline-first data persistence.",
+      "acceptanceCriteria": [
+        "Install and configure dexie and dexie-react-hooks",
+        "Create database schema with tables: tasks, habits, projects, tags, userProfile, habitEntries",
+        "Define indexes for queries: by status, dueDate, projectId, tagId",
+        "Create db.ts module exporting db instance",
+        "Add TypeScript generics for type-safe queries",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create Zustand store for global state management",
+      "description": "As a developer, I need a centralized state store for UI state and cached data.",
+      "acceptanceCriteria": [
+        "Install zustand",
+        "Create stores/ directory with useTaskStore, useHabitStore, useUIStore",
+        "TaskStore stores: currentFilter, selectedTaskId, editingTask",
+        "HabitStore stores: selectedHabitId, currentDate",
+        "UIStore stores: theme (dark/light), sidebarOpen, mobileNavOpen",
+        "Add persist middleware for theme preference",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Create base layout with navigation and theme toggle",
+      "description": "As a user, I need a responsive layout with navigation between main sections and theme switching.",
+      "acceptanceCriteria": [
+        "Create layout component with header, main content area, bottom nav (mobile), sidebar (desktop)",
+        "Bottom navigation: Today, Tasks, Habits, Calendar, Profile icons",
+        "Desktop sidebar with Projects, Tags, Filters sections",
+        "Theme toggle button in header (sun/moon icon)",
+        "Theme applies immediately and persists",
+        "Responsive breakpoint at 768px",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Create task CRUD API with Dexie operations",
+      "description": "As a developer, I need database operations for creating, reading, updating, and deleting tasks.",
+      "acceptanceCriteria": [
+        "Create api/tasks.ts with: createTask, getTask, updateTask, deleteTask, listTasks functions",
+        "createTask accepts TaskInput, returns Task with generated ID",
+        "updateTask accepts taskId and partial updates",
+        "deleteTask soft-deletes (sets status to deleted)",
+        "listTasks accepts filter options (status, projectId, tagId, priority)",
+        "All functions are async and type-safe",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Build TaskCard component with completion toggle",
+      "description": "As a user, I want to see my tasks in a list with a checkbox to mark them complete.",
+      "acceptanceCriteria": [
+        "TaskCard displays: title, due date, priority badge, tags, project indicator",
+        "Checkbox on left to toggle completion status",
+        "Completed tasks show strikethrough and gray color",
+        "Priority colors: none=gray, low=blue, medium=yellow, high=red",
+        "TaskCard clickable to open detail view",
+        "Supports dark mode colors",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Create task list page with filter dropdown",
+      "description": "As a user, I want to view my tasks with options to filter by status and priority.",
+      "acceptanceCriteria": [
+        "Tasks page at /tasks route",
+        "Filter dropdown: All, Active, Completed",
+        "Priority filter: Any, High, Medium, Low",
+        "Tasks sorted by due date ascending, then priority descending",
+        "Empty state shows illustration and 'Create your first task' message",
+        "Loading state while fetching from IndexedDB",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Build create task modal with form",
+      "description": "As a user, I want a modal to create new tasks with title, description, due date, and priority.",
+      "acceptanceCriteria": [
+        "Floating action button (+) opens create task modal",
+        "Form fields: title (required), description (textarea), due date (datetime-local), priority (select)",
+        "Save and Cancel buttons",
+        "Validation shows error for empty title",
+        "On save, task is created and stored in IndexedDB, modal closes",
+        "Form resets after successful creation",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Create task detail page with edit capability",
+      "description": "As a user, I want to view and edit full task details including description and subtasks.",
+      "acceptanceCriteria": [
+        "Task detail page at /tasks/[id]",
+        "Shows all task properties: title, description, due date/time, priority, status",
+        "Edit button toggles edit mode",
+        "Edit mode allows updating all fields",
+        "Save button updates task in IndexedDB",
+        "Delete button with confirmation",
+        "Back button returns to task list",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-011",
+      "title": "Implement natural language parsing for task creation",
+      "description": "As a user, I want to type 'Call mom tomorrow at 3pm high priority' and have it parsed automatically.",
+      "acceptanceCriteria": [
+        "Create lib/nlp-parser.ts with parseTaskInput function",
+        "Parses dates: today, tomorrow, monday, next week, jan 15, in 3 days",
+        "Parses times: at 3pm, at 15:00, in 2 hours",
+        "Parses priorities: !high, #urgent, high priority",
+        "Parses tags: #work, @personal",
+        "Parses projects: project:name, /project",
+        "Returns ParsedTask object with extracted fields",
+        "Integrates with create task form",
+        "Typecheck passes"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-012",
+      "title": "Create project CRUD operations and UI",
+      "description": "As a user, I want to organize my tasks into projects with colors and icons.",
+      "acceptanceCriteria": [
+        "Create api/projects.ts with CRUD functions",
+        "Projects page at /projects",
+        "List view of all projects with color and icon",
+        'Create project modal: name (required), color picker, icon picker',
+        "Edit and delete project actions",
+        "Project selector in task create/edit form",
+        "Tasks can be filtered by project",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "Create tag system with colors",
+      "description": "As a user, I want to tag tasks for flexible organization across projects.",
+      "acceptanceCriteria": [
+        "Create api/tags.ts with CRUD functions",
+        "Tags sidebar section shows all tags with colors",
+        "Create tag: name (required), color picker",
+        "Tag selector in task form (multi-select)",
+        "Tag badges display on task cards",
+        "Clicking tag filters tasks to show only tagged items",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Implement subtasks with progress tracking",
+      "description": "As a user, I want to break down tasks into subtasks and see completion progress.",
+      "acceptanceCriteria": [
+        "Task detail page shows subtasks section",
+        "Add subtask input with quick-add button",
+        "Each subtask has checkbox and title",
+        "Parent task shows progress bar (completed / total subtasks)",
+        "Subtasks are stored in task's subtasks array",
+        "Subtasks can be deleted",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "Build Today dashboard with summary cards",
+      "description": "As a user, I want a home page showing today's tasks, habits, and progress overview.",
+      "acceptanceCriteria": [
+        "Dashboard at / route",
+        "Summary cards: Tasks Due Today, Habits Today, Current Streak, XP to Next Level",
+        "Quick add floating button",
+        "Today's tasks list (first 5, view all link)",
+        "Habit streak row (shows active habits with streak count)",
+        "Mini calendar widget",
+        "Upcoming deadlines section",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-016",
+      "title": "Create habit tracking with CRUD operations",
+      "description": "As a user, I want to create habits and track daily completions with streaks.",
+      "acceptanceCriteria": [
+        "Create api/habits.ts with CRUD functions",
+        "Habit form: name, description, frequency (daily/weekly), target time, color, icon",
+        "Habits page at /habits",
+        "Habit cards show: name, streak count, today's completion button",
+        "Tap completion button to toggle today's status",
+        "HabitEntry stores date, completed boolean, timestamp",
+        "Streak calculated from consecutive completed days",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-017",
+      "title": "Implement gamification: XP, levels, and achievements",
+      "description": "As a user, I want to earn XP for completing tasks and level up with unlockable features.",
+      "acceptanceCriteria": [
+        "Create api/gamification.ts with XP and level calculations",
+        "UserProfile stores: xp, level, coins, health, currentStreak, longestStreak, achievements",
+        "Award 10 XP for task completion, 5 XP for habit completion",
+        "Level formula: level = floor(sqrt(xp / 100)) + 1",
+        "Create achievements enum with IDs and criteria",
+        "Achievement check runs after each action",
+        "Profile page shows: level, XP bar, achievements list, stats",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-018",
+      "title": "Add achievement popups and celebration animations",
+      "description": "As a user, I want visual feedback when I unlock achievements or complete tasks.",
+      "acceptanceCriteria": [
+        "Confetti animation on task completion",
+        "Achievement popup modal shows achievement name, icon, description",
+        "XP gain popup shows +10 XP floating animation",
+        "Streak fire animation on habit cards for streaks >= 3",
+        "Level up modal with congratulations and new level number",
+        "All animations respect reduced motion preference",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-019",
+      "title": "Build calendar view with task display",
+      "description": "As a user, I want to see my tasks on a calendar and drag to reschedule them.",
+      "acceptanceCriteria": [
+        "Calendar page at /calendar",
+        "Month/week/day view toggles",
+        "Calendar shows task dots on due dates (color by priority)",
+        "Click date to see tasks for that day in sidebar",
+        "Drag task to new date to reschedule (updates dueDate)",
+        "Quick add button on date cell opens pre-filled form",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-020",
+      "title": "Implement recurring tasks",
+      "description": "As a user, I want tasks that repeat daily, weekly, or monthly with automatic creation of next occurrences.",
+      "acceptanceCriteria": [
+        "Add recurrence field to task: daily, weekly, monthly, yearly, custom",
+        "RecurrenceRule type stores: frequency, interval, daysOfWeek, endDate, maxOccurrences",
+        "On task completion, if recurring, create next occurrence task",
+        "Calculate next date based on recurrence rule",
+        "Handle end conditions: never, after N occurrences, on specific date",
+        "Option to 'complete this one only' or 'complete and create next'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-021",
+      "title": "Add browser push notifications for reminders",
+      "description": "As a user, I want to receive browser notifications for task due dates and reminders.",
+      "acceptanceCriteria": [
+        "Request notification permission on first use",
+        "Task form has reminder field: 15min, 1hour, 1day before due, or custom time",
+        "Service worker schedules notification for reminder time",
+        "Notification shows: task title, due time, 'View' button",
+        "Clicking notification opens task detail",
+        "Settings page has notification toggle and quiet hours",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-022",
+      "title": "Build habits analytics dashboard with charts",
+      "description": "As a user, I want to see my habit completion rates and patterns over time.",
+      "acceptanceCriteria": [
+        "Analytics page at /analytics",
+        "Weekly completion rate bar chart (last 4 weeks)",
+        "Habit consistency percentage (overall and per habit)",
+        "Best day of week analysis (heatmap)",
+        "Streak history graph",
+        "Use Recharts or Chart.js for visualizations",
+        "Dark mode chart colors",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-023",
+      "title": "Implement smart lists (saved filters)",
+      "description": "As a user, I want to save custom filter combinations as smart lists for quick access.",
+      "acceptanceCriteria": [
+        "SmartList type: id, name, icon, color, filters (FilterGroup), sortBy, sortOrder",
+        "FilterGroup supports AND/OR logic with multiple conditions",
+        "Filter conditions: status, priority, tag, project, dateRange",
+        "Smart lists sidebar section with custom lists",
+        'Create smart list modal with filter builder UI',
+        "Click smart list to apply filter and sort",
+        "Smart lists persist in IndexedDB",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-024",
+      "title": "Add data import/export functionality",
+      "description": "As a user, I want to export my data and import from other todo apps.",
+      "acceptanceCriteria": [
+        "Export function downloads JSON file with all user data",
+        "Import function accepts JSON file and merges with existing data",
+        "CSV export for tasks (title, status, due date, priority)",
+        "Import from Todoist CSV format",
+        "Settings page has Import/Export section",
+        "Import shows preview and confirmation before merging",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 24,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-025",
+      "title": "Build settings page with user preferences",
+      "description": "As a user, I want to customize app behavior and appearance.",
+      "acceptanceCriteria": [
+        "Settings page at /settings",
+        "Theme toggle: light, dark, system",
+        "Date format: MM/DD/YYYY vs DD/MM/YYYY",
+        "Time format: 12-hour vs 24-hour",
+        "Week start day: Sunday vs Monday",
+        "Notification settings: enable/disable, quiet hours",
+        "Data section: export, import, clear all data (with confirmation)",
+        "About section: version, license, links",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 25,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-026",
+      "title": "Implement offline indicators and sync status",
+      "description": "As a user, I want to know when I'm offline and when my data will sync.",
+      "acceptanceCriteria": [
+        "Network status listener detects online/offline changes",
+        "Offline banner shows at top when offline",
+        "Sync queue stores pending mutations while offline",
+        "When online, process sync queue and show 'Syncing...' indicator",
+        "Last synced timestamp in settings",
+        "Manual sync button in settings",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 26,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-027",
+      "title": "Add keyboard shortcuts and accessibility features",
+      "description": "As a user, I want keyboard navigation and shortcuts for faster task management.",
+      "acceptanceCriteria": [
+        "Global shortcuts: 'c' for new task, '/' for search, '?' for shortcuts help",
+        "Task list: 'j' down, 'k' up, 'x' toggle complete, 'e' edit, 'delete' to delete",
+        "Escape closes modals",
+        "All interactive elements focusable with Tab",
+        "Aria labels on buttons and inputs",
+        "Screen reader announcements for task completion",
+        "Focus trap in modals",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 27,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-028",
+      "title": "Add search functionality across tasks and habits",
+      "description": "As a user, I want to quickly find tasks and habits by searching.",
+      "acceptanceCriteria": [
+        "Search input in header with CMD+K / Ctrl+K shortcut",
+        "Search modal shows results as you type",
+        "Search matches: task title, description, habit name",
+        "Results grouped by type (Tasks, Habits)",
+        "Click result to navigate to detail",
+        "Highlight search query in results",
+        "Empty state shows 'No results found'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 28,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-029",
+      "title": "Implement trash and archive functionality",
+      "description": "As a user, I want to recover deleted tasks and archive completed ones.",
+      "acceptanceCriteria": [
+        "Deleted tasks go to trash (status: deleted)",
+        "Trash page at /trash shows all deleted items",
+        "Restore button on trash items moves back to active",
+        "Permanent delete with confirmation",
+        "Auto-delete after 30 days (check on app load)",
+        "Archive page at /archive shows completed tasks",
+        "Archive stored separately from active tasks",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 29,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-030",
+      "title": "Add bulk operations for tasks",
+      "description": "As a user, I want to select multiple tasks and perform actions on all of them.",
+      "acceptanceCriteria": [
+        "Multi-select mode toggle in task list",
+        "Checkboxes appear on each task card",
+        "Select all checkbox in header",
+        "Bulk actions bar appears: delete, archive, change priority, add tags",
+        "Actions confirm before executing",
+        "Progress indicator for bulk operations",
+        "Exit multi-select mode with cancel or after action",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 30,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-031",
+      "title": "Create onboarding tour for first-time users",
+      "description": "As a new user, I want a guided tour showing key features when I first open the app.",
+      "acceptanceCriteria": [
+        "Detect first-time visit (no tasks, no habits)",
+        "Onboarding tour with 5 steps: Welcome, Create Task, Create Habit, Dashboard, Complete",
+        "Tour highlights UI elements with tooltips",
+        "Next/Back navigation, skip tour button",
+        "Tour progress indicator (dots)",
+        "Onboarding complete flag in localStorage",
+        "Tour restartable from settings",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 31,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-032",
+      "title": "Implement responsive mobile optimizations",
+      "description": "As a mobile user, I want touch-friendly interactions and mobile-specific features.",
+      "acceptanceCriteria": [
+        "Bottom navigation visible only on mobile (< 768px)",
+        "Sidebar drawer for desktop only, slide-out menu for mobile",
+        "Touch-friendly tap targets (minimum 44x44px)",
+        "Swipe actions on task cards: swipe right to complete, swipe left to delete",
+        "Haptic feedback (vibration API) on task completion (supported devices)",
+        "PWA install prompt banner on eligible devices",
+        "Safe area insets for notched devices",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 32,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-033",
+      "title": "Add unit tests for core utilities",
+      "description": "As a developer, I want test coverage for critical functions like NLP parsing and date calculations.",
+      "acceptanceCriteria": [
+        "Set up Vitest for unit testing",
+        "Test suite for nlp-parser.ts: date parsing, time parsing, priority extraction",
+        "Test suite for recurrence calculation: next date for daily/weekly/monthly",
+        "Test suite for streak calculation: correct streak from entries",
+        "Test suite for XP/level calculations",
+        "All tests pass",
+        "Coverage report generated",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 33,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-034",
+      "title": "Add E2E tests for critical user flows",
+      "description": "As a developer, I want automated tests for core user journeys.",
+      "acceptanceCriteria": [
+        "Set up Playwright for E2E testing",
+        "Test flow: Create task, view in list, mark complete, verify in archive",
+        "Test flow: Create habit, mark complete, verify streak",
+        "Test flow: Toggle theme, verify persists",
+        "Test flow: Create project, add task to project, verify task shows project",
+        "All E2E tests pass in CI",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 34,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
